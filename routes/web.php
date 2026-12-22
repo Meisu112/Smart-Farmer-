@@ -1,92 +1,172 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
+// ========================================
+// Dashboard Redirect
+// ========================================
 
-// dashboard pages
 Route::get('/', function () {
-    return redirect()->route('ecommerce');
+    if (! auth()->check()) {
+        return redirect()->route('login');
+    }
+
+    if (auth()->user()->isAdmin()) {
+        return redirect()->route('ecommerce');
+    }
+
+    return redirect()->route('farmer.dashboard');
 })->name('dashboard');
 
-Route::get('/ecommerce', function () {
-    return view('pages.dashboard.ecommerce', ['title' => 'E-commerce Dashboard']);
-})->name('ecommerce');
 
-// calendar pages
-Route::get('/calendar', function () {
-    return view('pages.calendar', ['title' => 'Calendar']);
-})->name('calendar');
+// ========================================
+// Authentication Routes
+// ========================================
 
-// profile pages
-Route::get('/profile', function () {
-    return view('pages.profile', ['title' => 'Profile']);
-})->name('profile');
+Route::middleware('guest')->group(function () {
+    Route::get('/signin', [LoginController::class, 'showLoginForm'])
+        ->name('login');
 
-// form pages
-Route::get('/form-elements', function () {
-    return view('pages.forms.form-elements', ['title' => 'Form Elements']);
-})->name('form-elements');
+    Route::post('/signin', [LoginController::class, 'login'])
+        ->name('login.submit');
 
-// tables pages
-Route::get('/basic-tables', function () {
-    return view('pages.tables.basic-tables', ['title' => 'Basic Tables']);
-})->name('basic-tables');
+    Route::get('/signup', function () {
+        return view('pages.auth.signup', [
+            'title' => 'Sign Up',
+        ]);
+    })->name('signup');
+});
 
-// pages
-Route::get('/blank', function () {
-    return view('pages.pages.blank', ['title' => 'Blank']);
-})->name('blank');
+Route::post('/logout', [LoginController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
-// error pages
-Route::get('/error-404', function () {
-    return view('pages.errors.error-404', ['title' => 'Error 404']);
-})->name('error-404');
 
-// chart pages
-Route::get('/line-chart', function () {
-    return view('pages.chart.line-chart', ['title' => 'Line Chart']);
-})->name('line-chart');
+// ========================================
+// Admin Routes
+// ========================================
 
-Route::get('/bar-chart', function () {
-    return view('pages.chart.bar-chart', ['title' => 'Bar Chart']);
-})->name('bar-chart');
+Route::middleware(['auth', 'role:admin'])->group(function () {
 
-// authentication pages
-Route::get('/signin', function () {
-    return view('pages.auth.signin', ['title' => 'Sign In']);
-})->name('signin');
+    // Admin Dashboard
+    Route::get('/ecommerce', function () {
+        return view('pages.dashboard.ecommerce', [
+            'title' => 'E-commerce Dashboard',
+        ]);
+    })->name('ecommerce');
 
-Route::get('/signup', function () {
-    return view('pages.auth.signup', ['title' => 'Sign Up']);
-})->name('signup');
+    // Calendar
+    Route::get('/calendar', function () {
+        return view('pages.calendar', [
+            'title' => 'Calendar',
+        ]);
+    })->name('calendar');
 
-Route::post('/logout', function () {
-    return redirect()->route('signin');
-})->name('logout');
+    // Profile
+    Route::get('/profile', function () {
+        return view('pages.profile', [
+            'title' => 'Profile',
+        ]);
+    })->name('profile');
 
-// ui elements pages
-Route::get('/alerts', function () {
-    return view('pages.ui-elements.alerts', ['title' => 'Alerts']);
-})->name('alerts');
+    // Forms
+    Route::get('/form-elements', function () {
+        return view('pages.forms.form-elements', [
+            'title' => 'Form Elements',
+        ]);
+    })->name('form-elements');
 
-Route::get('/avatars', function () {
-    return view('pages.ui-elements.avatars', ['title' => 'Avatars']);
-})->name('avatars');
+    // Tables
+    Route::get('/basic-tables', function () {
+        return view('pages.tables.basic-tables', [
+            'title' => 'Basic Tables',
+        ]);
+    })->name('basic-tables');
 
-Route::get('/badge', function () {
-    return view('pages.ui-elements.badge', ['title' => 'Badges']);
-})->name('badge');
+    // Blank Page
+    Route::get('/blank', function () {
+        return view('pages.pages.blank', [
+            'title' => 'Blank',
+        ]);
+    })->name('blank');
 
-Route::get('/buttons', function () {
-    return view('pages.ui-elements.buttons', ['title' => 'Buttons']);
-})->name('buttons');
+    // Error Page
+    Route::get('/error-404', function () {
+        return view('pages.errors.error-404', [
+            'title' => 'Error 404',
+        ]);
+    })->name('error-404');
 
-Route::get('/images', function () {
-    return view('pages.ui-elements.images', ['title' => 'Images']);
-})->name('images');
+    // Charts
+    Route::get('/line-chart', function () {
+        return view('pages.chart.line-chart', [
+            'title' => 'Line Chart',
+        ]);
+    })->name('line-chart');
 
-Route::get('/videos', function () {
-    return view('pages.ui-elements.videos', ['title' => 'Videos']);
-})->name('videos');
+    Route::get('/bar-chart', function () {
+        return view('pages.chart.bar-chart', [
+            'title' => 'Bar Chart',
+        ]);
+    })->name('bar-chart');
 
-// legacy URLs
+    // UI Elements
+    Route::get('/alerts', function () {
+        return view('pages.ui-elements.alerts', [
+            'title' => 'Alerts',
+        ]);
+    })->name('alerts');
+
+    Route::get('/avatars', function () {
+        return view('pages.ui-elements.avatars', [
+            'title' => 'Avatars',
+        ]);
+    })->name('avatars');
+
+    Route::get('/badge', function () {
+        return view('pages.ui-elements.badge', [
+            'title' => 'Badges',
+        ]);
+    })->name('badge');
+
+    Route::get('/buttons', function () {
+        return view('pages.ui-elements.buttons', [
+            'title' => 'Buttons',
+        ]);
+    })->name('buttons');
+
+    Route::get('/images', function () {
+        return view('pages.ui-elements.images', [
+            'title' => 'Images',
+        ]);
+    })->name('images');
+
+    Route::get('/videos', function () {
+        return view('pages.ui-elements.videos', [
+            'title' => 'Videos',
+        ]);
+    })->name('videos');
+
+});
+
+
+// ========================================
+// Farmer Routes
+// ========================================
+
+Route::middleware(['auth', 'role:farmer'])->group(function () {
+
+    Route::get('/farmer/dashboard', function () {
+        return view('pages.dashboard.farmer');
+    })->name('farmer.dashboard');
+
+});
+
+
+// ========================================
+// Legacy URLs
+// ========================================
+
 Route::redirect('/badges', '/badge');

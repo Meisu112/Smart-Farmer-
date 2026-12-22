@@ -4,99 +4,147 @@ namespace App\Helpers;
 
 class MenuHelper
 {
-    public static function getMainNavItems()
-    {
-        return [
-            [
-                'icon' => 'dashboard',
-                'name' => 'Dashboard',
-                'subItems' => [
-                    ['name' => 'Ecommerce', 'path' => '/ecommerce'],
-                ],
-            ],
-            [
-                'icon' => 'calendar',
-                'name' => 'Calendar',
-                'path' => '/calendar',
-            ],
-            [
-                'icon' => 'user-profile',
-                'name' => 'User Profile',
-                'path' => '/profile',
-            ],
-            [
-                'name' => 'Forms',
-                'icon' => 'forms',
-                'subItems' => [
-                    ['name' => 'Form Elements', 'path' => '/form-elements', 'pro' => false],
-                ],
-            ],
-            [
-                'name' => 'Tables',
-                'icon' => 'tables',
-                'subItems' => [
-                    ['name' => 'Basic Tables', 'path' => '/basic-tables', 'pro' => false],
-                ],
-            ],
-            [
-                'name' => 'Pages',
-                'icon' => 'pages',
-                'subItems' => [
-                    ['name' => 'Blank Page', 'path' => '/blank', 'pro' => false],
-                    ['name' => '404 Error', 'path' => '/error-404', 'pro' => false],
-                ],
-            ],
-        ];
-    }
-
-    public static function getOthersItems()
-    {
-        return [
-            [
-                'icon' => 'charts',
-                'name' => 'Charts',
-                'new' => true,
-                'subItems' => [
-                    ['name' => 'Line Chart', 'path' => '/line-chart', 'pro' => false],
-                    ['name' => 'Bar Chart', 'path' => '/bar-chart', 'pro' => false],
-                ],
-            ],
-            [
-                'icon' => 'ui-elements',
-                'name' => 'UI Elements',
-                'subItems' => [
-                    ['name' => 'Alerts', 'path' => '/alerts', 'pro' => false],
-                    ['name' => 'Avatar', 'path' => '/avatars', 'pro' => false],
-                    ['name' => 'Badge', 'path' => '/badge', 'pro' => false],
-                    ['name' => 'Buttons', 'path' => '/buttons', 'pro' => false],
-                    ['name' => 'Images', 'path' => '/images', 'pro' => false],
-                    ['name' => 'Videos', 'path' => '/videos', 'pro' => false],
-                ],
-            ],
-            [
-                'icon' => 'authentication',
-                'name' => 'Authentication',
-                'subItems' => [
-                    ['name' => 'Sign In', 'path' => '/signin', 'pro' => false],
-                    ['name' => 'Sign Up', 'path' => '/signup', 'pro' => false],
-                ],
-            ],
-        ];
-    }
 
     public static function getMenuGroups()
     {
+        $user = auth()->user();
+
+        // Admin Sidebar
+        if ($user?->isAdmin()) {
+            return [
+                [
+                    'title' => 'Dashboard',
+                    'items' => [
+                        [
+                            'icon' => 'dashboard',
+                            'name' => 'Dashboard',
+                            'path' => '/ecommerce',
+                        ],
+                    ],
+                ],
+                [
+                    'title' => 'User Management',
+                    'items' => [
+                        [
+                            'icon' => 'user-profile',
+                            'name' => 'Users',
+                            'path' => '/admin/users',
+                        ],
+                        [
+                            'icon' => 'authentication',
+                            'name' => 'Roles & Permissions',
+                            'path' => '/admin/roles',
+                        ],
+                    ],
+                ],
+                [
+                    'title' => 'Farm Management',
+                    'items' => [
+                        [
+                            'icon' => 'maps',
+                            'name' => 'Farms',
+                            'path' => '/admin/farms',
+                        ],
+                        [
+                            'icon' => 'empty-state',
+                            'name' => 'Crop Types',
+                            'path' => '/admin/crop-types',
+                        ],
+                        [
+                            'icon' => 'pages',
+                            'name' => 'Crop Guides',
+                            'path' => '/admin/crop-guides',
+                        ],
+                        [
+                            'icon' => 'task',
+                            'name' => 'Farm Activities',
+                            'path' => '/admin/farm-activities',
+                        ],
+                        [
+                            'icon' => 'tables',
+                            'name' => 'Expenses & Income',
+                            'path' => '/admin/transactions',
+                        ],
+                    ],
+                ],
+                [
+                    'title' => 'System Management',
+                    'items' => [
+                        [
+                            'icon' => 'calendar',
+                            'name' => 'Weather',
+                            'path' => '/admin/weather',
+                        ],
+                        [
+                            'icon' => 'chat',
+                            'name' => 'Reminders',
+                            'path' => '/admin/reminders',
+                        ],
+                        [
+                            'icon' => 'layout',
+                            'name' => 'Settings',
+                            'path' => '/admin/settings',
+                        ],
+                    ],
+                ],
+            ];
+        }
+
+        // Farmer Sidebar
         return [
             [
-                'title' => 'Menu',
-                'items' => self::getMainNavItems(),
+                'title' => 'Farm Workspace',
+                'items' => [
+                    [
+                        'icon' => 'dashboard',
+                        'name' => 'Dashboard',
+                        'path' => '/farmer/dashboard',
+                    ],
+                    [
+                        'icon' => 'maps',
+                        'name' => 'My Farms',
+                        'path' => '/farmer/farms',
+                    ],
+                    [
+                        'icon' => 'empty-state',
+                        'name' => 'Crops & Guides',
+                        'path' => '/farmer/crops',
+                    ],
+                    [
+                        'icon' => 'task',
+                        'name' => 'Farm Activities',
+                        'path' => '/farmer/activities',
+                    ],
+                    [
+                        'icon' => 'tables',
+                        'name' => 'Expenses & Income',
+                        'path' => '/farmer/transactions',
+                    ],
+                ],
             ],
             [
-                'title' => 'Others',
-                'items' => self::getOthersItems(),
+                'title' => 'Tools',
+                'items' => [
+                    [
+                        'icon' => 'calendar',
+                        'name' => 'Weather',
+                        'path' => '/farmer/weather',
+                    ],
+                    [
+                        'icon' => 'chat',
+                        'name' => 'Reminders',
+                        'path' => '/farmer/reminders',
+                    ],
+                    [
+                        'icon' => 'user-profile',
+                        'name' => 'My Profile',
+                        'path' => '/profile',
+                    ],
+                ],
             ],
         ];
     }
+
 
     public static function isActive($path)
     {
