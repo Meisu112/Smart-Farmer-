@@ -8,17 +8,11 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         // Force HTTPS in production
@@ -26,22 +20,32 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
-        // Blade Component Aliases for main feature modules
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard'), 'dashboard');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/finance'), 'finance');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/hr'), 'hr');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/logistics'), 'logistics');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/sales'), 'sales');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/ai'), 'ai-dashboard');
-        Blade::anonymousComponentPath(resource_path('views/components/main/ai-assistant'), 'ai');
-        Blade::anonymousComponentPath(resource_path('views/components/main/e-commerce'), 'ecommerce');
-        Blade::anonymousComponentPath(resource_path('views/components/main/forms'), 'form');
-        Blade::anonymousComponentPath(resource_path('views/components/main/profile'), 'profile');
-        Blade::anonymousComponentPath(resource_path('views/components/main/tables'), 'tables');
-        Blade::anonymousComponentPath(resource_path('views/components/main/task'), 'task');
-        Blade::anonymousComponentPath(resource_path('views/components/main/pages/faq'), 'faq');
-        Blade::anonymousComponentPath(resource_path('views/components/main/pages/file-manager'), 'file-manager');
-        Blade::anonymousComponentPath(resource_path('views/components/main/pages/pricing-tables'), 'pricing');
-        Blade::anonymousComponentPath(resource_path('views/components/main/pages/integrations'), 'integration');
+        // Blade Component Aliases
+        $componentPaths = [
+            'dashboard' => 'components/main/dashboard',
+            'finance' => 'components/main/dashboard/finance',
+            'hr' => 'components/main/dashboard/hr',
+            'logistics' => 'components/main/dashboard/logistics',
+            'sales' => 'components/main/dashboard/sales',
+            'ai-dashboard' => 'components/main/dashboard/ai',
+            'ai' => 'components/main/ai-assistant',
+            'ecommerce' => 'components/main/e-commerce',
+            'form' => 'components/main/forms',
+            'profile' => 'components/main/profile',
+            'tables' => 'components/main/tables',
+            'task' => 'components/main/task',
+            'faq' => 'components/main/pages/faq',
+            'file-manager' => 'components/main/pages/file-manager',
+            'pricing' => 'components/main/pages/pricing-tables',
+            'integration' => 'components/main/pages/integrations',
+        ];
+
+        foreach ($componentPaths as $namespace => $path) {
+            $fullPath = resource_path('views/' . $path);
+
+            if (is_dir($fullPath)) {
+                Blade::anonymousComponentPath($fullPath, $namespace);
+            }
+        }
     }
 }

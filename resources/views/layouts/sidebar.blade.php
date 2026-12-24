@@ -15,16 +15,17 @@
             this.initializeActiveMenus();
         },
         initializeActiveMenus() {
-            const currentPath = '{{ $currentPath }}';
+            const currentPath = window.location.pathname.replace(/\/$/, '');
 
             @foreach ($menuGroups as $groupIndex => $menuGroup)
                 @foreach ($menuGroup['items'] as $itemIndex => $item)
                     @if (isset($item['subItems']))
                         // Check if any submenu item matches current path
                         @foreach ($item['subItems'] as $subItem)
-                            if (currentPath === '{{ ltrim($subItem['path'], '/') }}' ||
-                                window.location.pathname === '{{ $subItem['path'] }}' ||
-                                ('{{ $subItem['path'] }}' === '/ai-settings' && window.location.pathname.startsWith('/ai-settings'))) {
+                           const targetPath = '{{ $subItem['path'] }}'.replace(/\/$/, '');
+
+if (currentPath === targetPath ||
+    currentPath.startsWith(targetPath + '/')) {
                                 this.openSubmenus['{{ $groupIndex }}-{{ $itemIndex }}'] = true;
                             } @endforeach
             @endif
@@ -47,8 +48,12 @@
             return this.openSubmenus[key] || false;
         },
         isActive(path) {
-            return window.location.pathname === path || (path === '/ai-settings' && window.location.pathname.startsWith('/ai-settings')) || '{{ $currentPath }}' === path.replace(/^\//, '');
-        }
+    const currentPath = window.location.pathname.replace(/\/$/, '');
+    const targetPath = path.replace(/\/$/, '');
+
+    return currentPath === targetPath ||
+        currentPath.startsWith(targetPath + '/');
+}
     }"
     :class="{
         'translate-x-0': $store.sidebar.isMobileOpen,

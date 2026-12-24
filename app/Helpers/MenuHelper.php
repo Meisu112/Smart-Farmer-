@@ -148,9 +148,11 @@ class MenuHelper
 
     public static function isActive($path)
     {
-        return request()->is(ltrim($path, '/'));
-    }
+        $path = trim($path, '/');
 
+        return request()->is($path)
+            || request()->is($path . '/*');
+    }
     public static function getIconSvg($iconName)
     {
         $icons = [

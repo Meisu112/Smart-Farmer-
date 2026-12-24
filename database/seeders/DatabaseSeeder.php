@@ -10,7 +10,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            CropTypeSeeder::class,
+            CropActivityTemplateSeeder::class,
             AdminUserSeeder::class,
+            CropActivityStepTemplateSeeder::class
         ]);
 
         User::updateOrCreate(
