@@ -32,7 +32,11 @@ class Farm extends Model
         return $this->belongsTo(User::class);
     }
     public function crops(): HasMany
-{
-    return $this->hasMany(Crop::class);
-}
+    {
+        return $this->hasMany(Crop::class);
+    }
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
 }

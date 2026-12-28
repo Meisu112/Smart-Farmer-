@@ -41,9 +41,9 @@
                             <th class="px-5 py-4 font-medium">သီးနှံအမည်</th>
                             <th class="px-5 py-4 font-medium">စိုက်ခင်း</th>
                             <th class="px-5 py-4 font-medium">စိုက်ဧက</th>
+                            <th class="px-5 py-4 font-medium">စိုက်ပျိုးနည်းလမ်း</th>
                             <th class="px-5 py-4 font-medium">စိုက်ပျိုးရာသီ</th>
                             <th class="px-5 py-4 font-medium">စိုက်ပျိုးသည့်နေ့</th>
-                            <th class="px-5 py-4 font-medium">ခန့်မှန်းရိတ်သိမ်းမည့်နေ့</th>
                             <th class="px-5 py-4 font-medium">အခြေအနေ</th>
                             <th class="px-5 py-4 text-center font-medium">လုပ်ဆောင်ချက်</th>
                         </tr>
@@ -76,6 +76,22 @@
                                     {{ number_format((float) $crop->planted_area_acres, 2) }} ဧက
                                 </td>
 
+                                {{-- စိုက်ပျိုးနည်းလမ်း --}}
+                                <td class="px-5 py-4 text-gray-700 dark:text-gray-300">
+                                    @switch($crop->planting_method)
+                                        @case('direct_seeding')
+                                            တိုက်ရိုက်မျိုးစေ့ချစိုက်ပျိုးခြင်း
+                                            @break
+
+                                        @case('transplanting')
+                                            ပျိုးထောင်ပြီး ပြောင်းစိုက်ပျိုးခြင်း
+                                            @break
+
+                                        @default
+                                            မသတ်မှတ်ရသေးပါ
+                                    @endswitch
+                                </td>
+
                                 {{-- စိုက်ပျိုးရာသီ --}}
                                 <td class="px-5 py-4 text-gray-700 dark:text-gray-300">
                                     @switch($crop->season)
@@ -96,11 +112,6 @@
                                 {{-- စိုက်ပျိုးသည့်နေ့ --}}
                                 <td class="px-5 py-4 text-gray-700 dark:text-gray-300">
                                     {{ $crop->planting_date?->format('d/m/Y') ?? '-' }}
-                                </td>
-
-                                {{-- ခန့်မှန်းရိတ်သိမ်းမည့်နေ့ --}}
-                                <td class="px-5 py-4 text-gray-700 dark:text-gray-300">
-                                    {{ $crop->expected_harvest_date?->format('d/m/Y') ?? '-' }}
                                 </td>
 
                                 {{-- စိုက်ပျိုးမှုအခြေအနေ --}}
@@ -126,39 +137,37 @@
                                     </span>
                                 </td>
 
-                                {{-- ပြင်ဆင်ရန် / ဖျက်ရန် --}}
+                                {{-- လုပ်ဆောင်ချက် --}}
                                 <td class="px-5 py-4">
+                                    <div class="flex items-center justify-center gap-3">
 
-<div class="flex items-center justify-center gap-3">
+                                        {{-- လုပ်ငန်းမှတ်တမ်း --}}
+                                        <a href="{{ route('farmer.crops.activities.index', $crop) }}"
+                                            class="whitespace-nowrap text-green-600 hover:text-green-800">
+                                            လုပ်ငန်းမှတ်တမ်း
+                                        </a>
 
-    {{-- လုပ်ငန်းမှတ်တမ်း --}}
-    <a href="{{ route('farmer.crops.activities.index', $crop) }}"
-        class="whitespace-nowrap text-green-600 hover:text-green-800">
-        လုပ်ငန်းမှတ်တမ်း
-    </a>
+                                        {{-- ပြင်ဆင်ရန် --}}
+                                        <a href="{{ route('farmer.crops.edit', $crop) }}"
+                                            class="whitespace-nowrap text-blue-600 hover:text-blue-800">
+                                            ပြင်ဆင်ရန်
+                                        </a>
 
-    {{-- ပြင်ဆင်ရန် --}}
-    <a href="{{ route('farmer.crops.edit', $crop) }}"
-        class="whitespace-nowrap text-blue-600 hover:text-blue-800">
-        ပြင်ဆင်ရန်
-    </a>
+                                        {{-- ဖျက်ရန် --}}
+                                        <form action="{{ route('farmer.crops.destroy', $crop) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('ဤသီးနှံမှတ်တမ်းကို ဖျက်ရန် သေချာပါသလား?')">
 
-    {{-- ဖျက်ရန် --}}
-    <form action="{{ route('farmer.crops.destroy', $crop) }}"
-        method="POST"
-        onsubmit="return confirm('ဤသီးနှံမှတ်တမ်းကို ဖျက်ရန် သေချာပါသလား?')">
+                                            @csrf
+                                            @method('DELETE')
 
-        @csrf
-        @method('DELETE')
+                                            <button type="submit"
+                                                class="whitespace-nowrap text-red-600 hover:text-red-800">
+                                                ဖျက်ရန်
+                                            </button>
+                                        </form>
 
-        <button type="submit"
-            class="whitespace-nowrap text-red-600 hover:text-red-800">
-            ဖျက်ရန်
-        </button>
-    </form>
-
-</div>
-
+                                    </div>
                                 </td>
 
                             </tr>

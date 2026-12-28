@@ -87,7 +87,7 @@
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full min-w-[900px] text-left text-sm">
+                <table class="w-full min-w-[1000px] text-left text-sm">
 
                     <thead class="bg-gray-50 text-gray-600 dark:bg-gray-800 dark:text-gray-300">
                         <tr>
@@ -150,14 +150,23 @@
                                     <span class="text-xs text-gray-500">MMK</span>
                                 </td>
 
+                                {{-- Actions --}}
                                 <td class="px-5 py-4">
                                     <div class="flex items-center justify-center gap-3">
 
+                                        {{-- View --}}
+                                        <a href="{{ route('farmer.crops.activities.show', [$crop, $activity]) }}"
+                                            class="font-medium text-green-600 hover:text-green-800 dark:text-green-400">
+                                            ကြည့်ရန်
+                                        </a>
+
+                                        {{-- Edit --}}
                                         <a href="{{ route('farmer.crops.activities.edit', [$crop, $activity]) }}"
                                             class="font-medium text-blue-600 hover:text-blue-800 dark:text-blue-400">
                                             ပြင်ရန်
                                         </a>
 
+                                        {{-- Delete --}}
                                         <form action="{{ route('farmer.crops.activities.destroy', [$crop, $activity]) }}"
                                             method="POST"
                                             onsubmit="return confirm('ဤလုပ်ငန်းမှတ်တမ်းကို ဖျက်ရန် သေချာပါသလား။')">

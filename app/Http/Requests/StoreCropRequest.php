@@ -3,7 +3,6 @@
 namespace App\Http\Requests;
 
 use App\Models\Farm;
-use App\Models\CropType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -30,6 +29,15 @@ class StoreCropRequest extends FormRequest
                 Rule::exists('crop_types', 'id')->where('is_active', true),
             ],
 
+            'planting_method' => [
+                'required',
+                'string',
+                Rule::in([
+                    'direct_seeding',
+                    'transplanting',
+                ]),
+            ],
+
             'season' => [
                 'nullable',
                 'string',
@@ -45,12 +53,6 @@ class StoreCropRequest extends FormRequest
             'planting_date' => [
                 'required',
                 'date',
-            ],
-
-            'expected_harvest_date' => [
-                'nullable',
-                'date',
-                'after:planting_date',
             ],
 
             'actual_harvest_date' => [

@@ -36,6 +36,15 @@ class UpdateCropRequest extends FormRequest
                 Rule::exists('crop_types', 'id')->where('is_active', true),
             ],
 
+            'planting_method' => [
+                'required',
+                'string',
+                Rule::in([
+                    'direct_seeding',
+                    'transplanting',
+                ]),
+            ],
+
             'season' => [
                 'nullable',
                 'string',
@@ -51,12 +60,6 @@ class UpdateCropRequest extends FormRequest
             'planting_date' => [
                 'required',
                 'date',
-            ],
-
-            'expected_harvest_date' => [
-                'nullable',
-                'date',
-                'after:planting_date',
             ],
 
             'actual_harvest_date' => [

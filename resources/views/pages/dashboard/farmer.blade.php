@@ -17,7 +17,7 @@
         </div>
 
         {{-- Summary Cards --}}
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
 
             {{-- My Farms --}}
             <div class="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
@@ -98,33 +98,8 @@
                 </p>
             </div>
 
-            {{-- Farm Activities --}}
-            <div class="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">
-                            စိုက်ပျိုးရေးလုပ်ငန်းမှတ်တမ်း
-                        </p>
+</div>
 
-                        <h3 class="mt-2 text-2xl font-bold text-gray-800 dark:text-white">
-                            0
-                        </h3>
-                    </div>
-
-                    <div class="flex h-12 w-12 items-center justify-center rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                                d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-                        </svg>
-                    </div>
-                </div>
-
-                <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
-                    မှတ်တမ်းတင်ထားသော စိုက်ပျိုးရေးလုပ်ငန်းများ
-                </p>
-            </div>
-
-        </div>
 
         {{-- Main Dashboard Content --}}
         <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">

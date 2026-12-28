@@ -55,11 +55,7 @@ class MenuHelper
                             'name' => 'Crop Guides',
                             'path' => '/admin/crop-guides',
                         ],
-                        [
-                            'icon' => 'task',
-                            'name' => 'Farm Activities',
-                            'path' => '/admin/farm-activities',
-                        ],
+
                         [
                             'icon' => 'tables',
                             'name' => 'Expenses & Income',
@@ -72,8 +68,8 @@ class MenuHelper
                     'items' => [
                         [
                             'icon' => 'calendar',
-                            'name' => 'Weather',
-                            'path' => '/admin/weather',
+                            'name' => 'ရာသီဥတု',
+                            'path' => '/farmer/weather',
                         ],
                         [
                             'icon' => 'chat',
@@ -110,11 +106,7 @@ class MenuHelper
                         'name' => 'Crops & Guides',
                         'path' => '/farmer/crops',
                     ],
-                    [
-                        'icon' => 'task',
-                        'name' => 'Farm Activities',
-                        'path' => '/farmer/activities',
-                    ],
+
                     [
                         'icon' => 'tables',
                         'name' => 'Expenses & Income',

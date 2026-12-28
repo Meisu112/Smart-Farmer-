@@ -6,8 +6,6 @@
 
         {{-- Page Header --}}
         <div>
-
-
             <h1 class="mt-3 text-2xl font-semibold text-gray-800 dark:text-white">
                 သီးနှံမှတ်တမ်း ပြင်ဆင်ရန်
             </h1>
@@ -71,7 +69,7 @@
                     <div>
                         <label for="crop_type_id"
                             class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                           သီးနှံအမျိုးအစား<span class="text-red-500">*</span>
+                            သီးနှံအမျိုးအစား <span class="text-red-500">*</span>
                         </label>
 
                         <select name="crop_type_id" id="crop_type_id" required
@@ -92,11 +90,39 @@
                         @enderror
                     </div>
 
+                    {{-- Planting Method --}}
+                    <div>
+                        <label for="planting_method"
+                            class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            စိုက်ပျိုးနည်းလမ်း <span class="text-red-500">*</span>
+                        </label>
+
+                        <select name="planting_method" id="planting_method" required
+                            class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 focus:border-green-500 focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-white">
+
+                            <option value="">စိုက်ပျိုးနည်းလမ်း ရွေးပါ</option>
+
+                            <option value="direct_seeding"
+                                @selected(old('planting_method', $crop->planting_method) == 'direct_seeding')>
+                                တိုက်ရိုက်မျိုးစေ့ချစိုက်ပျိုးခြင်း
+                            </option>
+
+                            <option value="transplanting"
+                                @selected(old('planting_method', $crop->planting_method) == 'transplanting')>
+                                ပျိုးထောင်ပြီး ပြောင်းစိုက်ပျိုးခြင်း
+                            </option>
+                        </select>
+
+                        @error('planting_method')
+                            <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                        @enderror
+                    </div>
+
                     {{-- Season --}}
                     <div>
                         <label for="season"
                             class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                           စိုက်ပျိုးရာသီ
+                            စိုက်ပျိုးရာသီ
                         </label>
 
                         <select name="season" id="season"
@@ -129,7 +155,7 @@
                     <div>
                         <label for="planted_area_acres"
                             class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                           စိုက်ပျိုးဧရိယာ (ဧက) <span class="text-red-500">*</span>
+                            စိုက်ပျိုးဧရိယာ (ဧက) <span class="text-red-500">*</span>
                         </label>
 
                         <input type="number"
@@ -146,78 +172,46 @@
                         @enderror
                     </div>
 
+                    {{-- Planting Date --}}
                     <div>
-    <label for="planting_date"
-        class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-        စိုက်ပျိုးသည့်နေ့ <span class="text-red-500">*</span>
-    </label>
+                        <label for="planting_date"
+                            class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            စိုက်ပျိုးသည့်နေ့ <span class="text-red-500">*</span>
+                        </label>
 
-    <div class="relative"
-        x-init="window.flatpickr($el.querySelector('input'), {
-            mode: 'single',
-            dateFormat: 'Y-m-d',
-            altInput: true,
-            altFormat: 'd/m/Y',
-            allowInput: false
-        })">
+                        <div class="relative"
+                            x-init="window.flatpickr($el.querySelector('input'), {
+                                mode: 'single',
+                                dateFormat: 'Y-m-d',
+                                altInput: true,
+                                altFormat: 'd/m/Y',
+                                allowInput: false
+                            })">
 
-        <input type="text"
-            name="planting_date"
-            id="planting_date"
-            value="{{ old('planting_date', $crop->planting_date?->format('Y-m-d')) }}"
-            placeholder="DD/MM/YYYY"
-            required
-            readonly
-            class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-10 text-sm text-gray-800 focus:border-green-500 focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-white">
+                            <input type="text"
+                                name="planting_date"
+                                id="planting_date"
+                                value="{{ old('planting_date', $crop->planting_date?->format('Y-m-d')) }}"
+                                placeholder="DD/MM/YYYY"
+                                required
+                                readonly
+                                class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-10 text-sm text-gray-800 focus:border-green-500 focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
-        <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
-            <x-svg.calendar class="size-5" />
-        </span>
-    </div>
+                            <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
+                                <x-svg.calendar class="size-5" />
+                            </span>
+                        </div>
 
-    @error('planting_date')
-        <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-    @enderror
-</div>
-
-                        <div>
-    <label for="expected_harvest_date"
-        class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-       ခန့်မှန်းရိတ်သိမ်းမည့်နေ့
-    </label>
-
-    <div class="relative"
-        x-init="window.flatpickr($el.querySelector('input'), {
-            mode: 'single',
-            dateFormat: 'Y-m-d',
-            altInput: true,
-            altFormat: 'd/m/Y',
-            allowInput: false
-        })">
-
-        <input type="text"
-            name="expected_harvest_date"
-            id="expected_harvest_date"
-            value="{{ old('expected_harvest_date', $crop->expected_harvest_date?->format('Y-m-d')) }}"
-            placeholder="DD/MM/YYYY"
-            readonly
-            class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-10 text-sm text-gray-800 focus:border-green-500 focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-white">
-
-        <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
-            <x-svg.calendar class="size-5" />
-        </span>
-    </div>
-
-    @error('expected_harvest_date')
-        <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-    @enderror
-</div>
+                        @error('planting_date')
+                            <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                        @enderror
+                    </div>
 
                     {{-- Status --}}
                     <div>
                         <label for="status"
                             class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                           စိုက်ပျိုးမှုအခြေအနေ <span class="text-red-500">*</span>
+                            စိုက်ပျိုးမှုအခြေအနေ <span class="text-red-500">*</span>
                         </label>
 
                         <select name="status" id="status" required
@@ -225,7 +219,7 @@
 
                             <option value="planned"
                                 @selected(old('status', $crop->status) == 'planned')>
-                                 စိုက်ပျိုးရန် စီစဉ်ထားသည်
+                                စိုက်ပျိုးရန် စီစဉ်ထားသည်
                             </option>
 
                             <option value="growing"
@@ -240,7 +234,7 @@
 
                             <option value="failed"
                                 @selected(old('status', $crop->status) == 'failed')>
-                                 သီးနှံပျက်စီးခဲ့သည်
+                                သီးနှံပျက်စီးခဲ့သည်
                             </option>
                         </select>
 
@@ -249,44 +243,45 @@
                         @enderror
                     </div>
 
-                   <div>
-    <label for="actual_harvest_date"
-        class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-       ခန့်မှန်းရိတ်သိမ်းမည့်နေ့
-    </label>
+                    {{-- Actual Harvest Date --}}
+                    <div>
+                        <label for="actual_harvest_date"
+                            class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            အမှန်တကယ် ရိတ်သိမ်းသည့်နေ့
+                        </label>
 
-    <div class="relative"
-        x-init="window.flatpickr($el.querySelector('input'), {
-            mode: 'single',
-            dateFormat: 'Y-m-d',
-            altInput: true,
-            altFormat: 'd/m/Y',
-            allowInput: false
-        })">
+                        <div class="relative"
+                            x-init="window.flatpickr($el.querySelector('input'), {
+                                mode: 'single',
+                                dateFormat: 'Y-m-d',
+                                altInput: true,
+                                altFormat: 'd/m/Y',
+                                allowInput: false
+                            })">
 
-        <input type="text"
-            name="actual_harvest_date"
-            id="actual_harvest_date"
-            value="{{ old('actual_harvest_date', $crop->actual_harvest_date?->format('Y-m-d')) }}"
-            placeholder="DD/MM/YYYY"
-            readonly
-            class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-10 text-sm text-gray-800 focus:border-green-500 focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-white">
+                            <input type="text"
+                                name="actual_harvest_date"
+                                id="actual_harvest_date"
+                                value="{{ old('actual_harvest_date', $crop->actual_harvest_date?->format('Y-m-d')) }}"
+                                placeholder="DD/MM/YYYY"
+                                readonly
+                                class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-10 text-sm text-gray-800 focus:border-green-500 focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
-        <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
-            <x-svg.calendar class="size-5" />
-        </span>
-    </div>
+                            <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
+                                <x-svg.calendar class="size-5" />
+                            </span>
+                        </div>
 
-    @error('actual_harvest_date')
-        <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-    @enderror
-</div>
+                        @error('actual_harvest_date')
+                            <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                        @enderror
+                    </div>
 
                     {{-- Notes --}}
                     <div class="md:col-span-2">
                         <label for="notes"
                             class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                           မှတ်ချက်
+                            မှတ်ချက်
                         </label>
 
                         <textarea name="notes"
@@ -307,12 +302,12 @@
 
                     <a href="{{ route('farmer.crops.index') }}"
                         class="rounded-lg border border-gray-300 px-5 py-2.5 text-center text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
-                       မလုပ်တော့ပါ
+                        မလုပ်တော့ပါ
                     </a>
 
                     <button type="submit"
                         class="rounded-lg bg-green-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-green-700">
-                       ပြင်ဆင်ချက် သိမ်းဆည်းမည်
+                        ပြင်ဆင်ချက် သိမ်းဆည်းမည်
                     </button>
 
                 </div>

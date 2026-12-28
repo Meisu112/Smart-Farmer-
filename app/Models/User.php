@@ -62,4 +62,8 @@ class User extends Authenticatable
     {
         return $this->hasRole('farmer');
     }
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
 }

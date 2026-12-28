@@ -14,6 +14,7 @@ class Crop extends Model
     protected $fillable = [
         'farm_id',
         'crop_type_id',
+        'planting_method',
         'season',
         'planted_area_acres',
         'planting_date',
@@ -46,5 +47,9 @@ class Crop extends Model
     public function cropActivities(): HasMany
     {
         return $this->hasMany(CropActivity::class);
+    }
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
     }
 }

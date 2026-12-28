@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -8,8 +7,15 @@ use App\Http\Controllers\FarmController;
 use App\Http\Controllers\FarmerDashboardController;
 use App\Http\Controllers\CropController;
 use App\Http\Controllers\CropActivityController;
+use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\WeatherController;
+
+// ========================================
+// Dashboard Redirect
+// ========================================
+
 Route::get('/', function () {
-    if (! auth()->check()) {
+    if (!auth()->check()) {
         return redirect()->route('login');
     }
 
@@ -26,6 +32,7 @@ Route::get('/', function () {
 // ========================================
 
 Route::middleware('guest')->group(function () {
+
     Route::get('/signin', [LoginController::class, 'showLoginForm'])
         ->name('login');
 
@@ -37,9 +44,12 @@ Route::middleware('guest')->group(function () {
             'title' => 'Sign Up',
         ]);
     })->name('signup');
+
 });
+
 Route::post('/signup', [RegisterController::class, 'register'])
     ->name('register');
+
 Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
@@ -58,12 +68,14 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ]);
     })->name('ecommerce');
 
+
     // Calendar
     Route::get('/calendar', function () {
         return view('pages.calendar', [
             'title' => 'Calendar',
         ]);
     })->name('calendar');
+
 
     // Profile
     Route::get('/profile', function () {
@@ -72,12 +84,14 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ]);
     })->name('profile');
 
+
     // Forms
     Route::get('/form-elements', function () {
         return view('pages.forms.form-elements', [
             'title' => 'Form Elements',
         ]);
     })->name('form-elements');
+
 
     // Tables
     Route::get('/basic-tables', function () {
@@ -86,6 +100,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ]);
     })->name('basic-tables');
 
+
     // Blank Page
     Route::get('/blank', function () {
         return view('pages.pages.blank', [
@@ -93,12 +108,14 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ]);
     })->name('blank');
 
+
     // Error Page
     Route::get('/error-404', function () {
         return view('pages.errors.error-404', [
             'title' => 'Error 404',
         ]);
     })->name('error-404');
+
 
     // Charts
     Route::get('/line-chart', function () {
@@ -112,6 +129,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
             'title' => 'Bar Chart',
         ]);
     })->name('bar-chart');
+
 
     // UI Elements
     Route::get('/alerts', function () {
@@ -161,75 +179,137 @@ Route::middleware(['auth', 'role:farmer'])->group(function () {
 
     // Farmer Dashboard
     Route::get('/farmer/dashboard', [FarmerDashboardController::class, 'index'])
-    ->name('farmer.dashboard');
+        ->name('farmer.dashboard');
 
+
+    // ========================================
     // Farm Management
-    Route::prefix('farmer/farms')->name('farmer.farms.')->group(function () {
+    // ========================================
 
-        Route::get('/', [FarmController::class, 'index'])
-            ->name('index');
+    Route::prefix('farmer/farms')
+        ->name('farmer.farms.')
+        ->group(function () {
 
-        Route::get('/create', [FarmController::class, 'create'])
-            ->name('create');
+            Route::get('/', [FarmController::class, 'index'])
+                ->name('index');
 
-        Route::post('/', [FarmController::class, 'store'])
-            ->name('store');
+            Route::get('/create', [FarmController::class, 'create'])
+                ->name('create');
 
-        Route::get('/{farm}/edit', [FarmController::class, 'edit'])
-            ->name('edit');
+            Route::post('/', [FarmController::class, 'store'])
+                ->name('store');
 
-        Route::put('/{farm}', [FarmController::class, 'update'])
-            ->name('update');
+            Route::get('/{farm}/edit', [FarmController::class, 'edit'])
+                ->name('edit');
 
-        Route::delete('/{farm}', [FarmController::class, 'destroy'])
-            ->name('destroy');
-    });
-        // Crop Management
-    Route::prefix('farmer/crops')->name('farmer.crops.')->group(function () {
+            Route::put('/{farm}', [FarmController::class, 'update'])
+                ->name('update');
 
-        Route::get('/', [CropController::class, 'index'])
-            ->name('index');
+            Route::delete('/{farm}', [FarmController::class, 'destroy'])
+                ->name('destroy');
 
-        Route::get('/create', [CropController::class, 'create'])
-            ->name('create');
+        });
 
-        Route::post('/', [CropController::class, 'store'])
-            ->name('store');
 
-        Route::get('/{crop}/edit', [CropController::class, 'edit'])
-            ->name('edit');
+    // ========================================
+    // Crop Management
+    // ========================================
 
-        Route::put('/{crop}', [CropController::class, 'update'])
-            ->name('update');
+    Route::prefix('farmer/crops')
+        ->name('farmer.crops.')
+        ->group(function () {
 
-        Route::delete('/{crop}', [CropController::class, 'destroy'])
-            ->name('destroy');
-    });
+            Route::get('/', [CropController::class, 'index'])
+                ->name('index');
+
+            Route::get('/create', [CropController::class, 'create'])
+                ->name('create');
+
+            Route::post('/', [CropController::class, 'store'])
+                ->name('store');
+
+            Route::get('/{crop}/edit', [CropController::class, 'edit'])
+                ->name('edit');
+
+            Route::put('/{crop}', [CropController::class, 'update'])
+                ->name('update');
+
+            Route::delete('/{crop}', [CropController::class, 'destroy'])
+                ->name('destroy');
+
+        });
+
+
+    // ========================================
+    // Crop Activity Management
+    // ========================================
+
+    Route::prefix('farmer/crops/{crop}/activities')
+        ->name('farmer.crops.activities.')
+        ->group(function () {
+
+            Route::get('/', [CropActivityController::class, 'index'])
+                ->name('index');
+
+            Route::get('/create', [CropActivityController::class, 'create'])
+                ->name('create');
+
+            Route::post('/', [CropActivityController::class, 'store'])
+                ->name('store');
+
+            Route::get('/{cropActivity}', [CropActivityController::class, 'show'])
+                ->name('show');
+
+            Route::get('/{cropActivity}/edit', [CropActivityController::class, 'edit'])
+                ->name('edit');
+
+            Route::put('/{cropActivity}', [CropActivityController::class, 'update'])
+                ->name('update');
+
+            Route::delete('/{cropActivity}', [CropActivityController::class, 'destroy'])
+                ->name('destroy');
+
+        });
+
+
+    // ========================================
+    // Transaction Management
+    // ========================================
+
+    Route::prefix('farmer/transactions')
+        ->name('farmer.transactions.')
+        ->controller(TransactionController::class)
+        ->group(function () {
+
+            Route::get('/', 'index')
+                ->name('index');
+
+            Route::get('/create', 'create')
+                ->name('create');
+
+            Route::post('/', 'store')
+                ->name('store');
+
+            Route::get('/{transaction}/edit', 'edit')
+                ->name('edit');
+
+            Route::put('/{transaction}', 'update')
+                ->name('update');
+
+            Route::delete('/{transaction}', 'destroy')
+                ->name('destroy');
+
+        });
+
+
+    // ========================================
+    // Weather Management
+    // ========================================
+
+    Route::get('/farmer/weather', [WeatherController::class, 'index'])
+        ->name('farmer.weather');
 
 });
-// Crop Activity Routes
-Route::prefix('farmer/crops/{crop}/activities')
-    ->name('farmer.crops.activities.')
-    ->group(function () {
-
-        Route::get('/', [CropActivityController::class, 'index'])
-            ->name('index');
-
-        Route::get('/create', [CropActivityController::class, 'create'])
-            ->name('create');
-
-        Route::post('/', [CropActivityController::class, 'store'])
-            ->name('store');
-
-        Route::get('/{cropActivity}/edit', [CropActivityController::class, 'edit'])
-            ->name('edit');
-
-        Route::put('/{cropActivity}', [CropActivityController::class, 'update'])
-            ->name('update');
-
-        Route::delete('/{cropActivity}', [CropActivityController::class, 'destroy'])
-            ->name('destroy');
-    });
 
 
 // ========================================
